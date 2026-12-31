@@ -1,0 +1,39 @@
+{
+  "R1": {
+    "statement": "Студент знаходить ресурси кампусу",
+    "operations": [
+      "listResources"
+    ],
+    "invariants": [],
+    "routes": {
+      "web": "/api/resources"
+    },
+    "test": "test_models.py::test_http_targets"
+  },
+  "R2": {
+    "statement": "Кожен ресурс має додатну місткість та унікальний ідентифікатор",
+    "operations": [
+      "listResources"
+    ],
+    "invariants": [
+      "capacity > 0",
+      "id unique"
+    ],
+    "routes": {
+      "web": "/api/resources",
+      "mobile": "/mobile/summary"
+    },
+    "test": "test_models.py::test_invalid_capacity"
+  },
+  "R3": {
+    "statement": "Мобільний клієнт одержує один компактний підсумок",
+    "operations": [
+      "summarizeResources"
+    ],
+    "invariants": [],
+    "routes": {
+      "mobile": "/mobile/summary"
+    },
+    "test": "test_models.py::test_http_targets"
+  }
+}

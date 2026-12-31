@@ -1,0 +1,29 @@
+{
+  "model_level": "PSM",
+  "project": "SmartCampus",
+  "target": "mobile",
+  "language": "Python",
+  "framework": "Flask",
+  "route": "/mobile/summary",
+  "architecture": "BFF → catalog API",
+  "payload": [
+    "count",
+    "seats"
+  ],
+  "traces": [
+    "R2",
+    "R3"
+  ],
+  "resources": [
+    {
+      "id": "room-a",
+      "label": "Campus lecture room",
+      "capacity": 45
+    },
+    {
+      "id": "room-b",
+      "label": "Campus seminar room",
+      "capacity": 12
+    }
+  ]
+}

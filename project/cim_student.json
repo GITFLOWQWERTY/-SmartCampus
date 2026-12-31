@@ -1,0 +1,29 @@
+{
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Студент знаходить ресурси кампусу"
+    },
+    {
+      "id": "R2",
+      "statement": "Кожен ресурс має додатну місткість та унікальний ідентифікатор"
+    },
+    {
+      "id": "R3",
+      "statement": "Мобільний клієнт одержує один компактний підсумок"
+    }
+  ],
+  "resources": [
+    {
+      "id": "room-a",
+      "name": "Campus lecture room",
+      "seats": 45
+    },
+    {
+      "id": "room-b",
+      "name": "Campus seminar room",
+      "seats": 12
+    }
+  ],
+  "project": "SmartCampus"
+}

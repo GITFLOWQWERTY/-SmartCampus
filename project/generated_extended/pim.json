@@ -1,0 +1,100 @@
+{
+  "model_level": "PIM",
+  "project": "SmartCampus",
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Студент знаходить ресурси кампусу"
+    },
+    {
+      "id": "R2",
+      "statement": "Кожен ресурс має додатну місткість та унікальний ідентифікатор"
+    },
+    {
+      "id": "R3",
+      "statement": "Мобільний клієнт одержує один компактний підсумок"
+    },
+    {
+      "id": "R4",
+      "statement": "Студент задає мінімальну кількість місць і бачить усі аудиторії з достатньою місткістю. Система рекомендує найменшу придатну аудиторію, за рівності обирає першу за id і показує запас місць."
+    }
+  ],
+  "entity": {
+    "name": "Resource",
+    "fields": {
+      "id": "String",
+      "label": "String",
+      "capacity": "Integer"
+    }
+  },
+  "resources": [
+    {
+      "id": "room-a",
+      "label": "Campus lecture room",
+      "capacity": 45
+    },
+    {
+      "id": "room-b",
+      "label": "Campus seminar room",
+      "capacity": 12
+    }
+  ],
+  "invariants": [
+    {
+      "expression": "capacity > 0",
+      "traces": [
+        "R2"
+      ]
+    },
+    {
+      "expression": "id unique",
+      "traces": [
+        "R2"
+      ]
+    },
+    {
+      "expression": "1 <= min_capacity <= 999999999",
+      "traces": [
+        "R4"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "name": "listResources",
+      "returns": "Resource[]",
+      "traces": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "name": "summarizeResources",
+      "returns": "Summary(count, seats)",
+      "traces": [
+        "R3"
+      ]
+    },
+    {
+      "name": "filterByCapacity",
+      "parameter": "min_capacity: Integer",
+      "returns": "Resource[]",
+      "predicate": "capacity >= min_capacity",
+      "traces": [
+        "R4"
+      ]
+    },
+    {
+      "name": "recommendRoom",
+      "parameter": "min_capacity: Integer",
+      "order": [
+        "capacity",
+        "id"
+      ],
+      "returns": "optional {id, spare}",
+      "traces": [
+        "R4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "base": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          },
+          {
+            "capacity": 12,
+            "id": "room-b",
+            "label": "Campus seminar room"
+          }
+        ]
+      },
+      "size": 136
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 2,
+        "seats": 57
+      },
+      "size": 23
+    },
+    "pid": {
+      "web": 4248,
+      "mobile": 32372
+    }
+  },
+  "10": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 12,
+            "id": "room-b",
+            "label": "Campus seminar room"
+          },
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          }
+        ]
+      },
+      "size": 136
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 2,
+        "recommendation": {
+          "id": "room-b",
+          "spare": 2
+        },
+        "seats": 57
+      },
+      "size": 66
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "12": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 12,
+            "id": "room-b",
+            "label": "Campus seminar room"
+          },
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          }
+        ]
+      },
+      "size": 136
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 2,
+        "recommendation": {
+          "id": "room-b",
+          "spare": 0
+        },
+        "seats": 57
+      },
+      "size": 66
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "30": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          }
+        ]
+      },
+      "size": 76
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "recommendation": {
+          "id": "room-a",
+          "spare": 15
+        },
+        "seats": 45
+      },
+      "size": 67
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "45": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          }
+        ]
+      },
+      "size": 76
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "recommendation": {
+          "id": "room-a",
+          "spare": 0
+        },
+        "seats": 45
+      },
+      "size": 66
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "46": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": []
+      },
+      "size": 17
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 0,
+        "recommendation": null,
+        "seats": 0
+      },
+      "size": 44
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "0": {
+    "web": {
+      "status": 422,
+      "body": {
+        "error": "invalid min_capacity"
+      },
+      "size": 33
+    },
+    "mobile": {
+      "status": 422,
+      "body": {
+        "error": "invalid min_capacity"
+      },
+      "size": 33
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "abc": {
+    "web": {
+      "status": 422,
+      "body": {
+        "error": "invalid min_capacity"
+      },
+      "size": 33
+    },
+    "mobile": {
+      "status": 422,
+      "body": {
+        "error": "invalid min_capacity"
+      },
+      "size": 33
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "extended": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          }
+        ]
+      },
+      "size": 76
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "recommendation": {
+          "id": "room-a",
+          "spare": 15
+        },
+        "seats": 45
+      },
+      "size": 67
+    },
+    "pid": {
+      "web": 4864,
+      "mobile": 15060
+    }
+  },
+  "failure": {
+    "web": {
+      "status": null,
+      "body": null,
+      "size": null
+    },
+    "mobile": {
+      "status": 503,
+      "body": {
+        "error": "upstream unavailable"
+      },
+      "size": 33
+    },
+    "pid": {
+      "mobile": 15060
+    }
+  },
+  "restored": {
+    "web": {
+      "status": 200,
+      "body": {
+        "resources": [
+          {
+            "capacity": 45,
+            "id": "room-a",
+            "label": "Campus lecture room"
+          }
+        ]
+      },
+      "size": 76
+    },
+    "mobile": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "recommendation": {
+          "id": "room-a",
+          "spare": 15
+        },
+        "seats": 45
+      },
+      "size": 67
+    },
+    "pid": {
+      "mobile": 15060,
+      "web": 26824
+    }
+  }
+}

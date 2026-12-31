@@ -1,0 +1,79 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartCampus | Каталог і підсумок</title>
+<style>
+*{box-sizing:border-box;border-radius:0}body{margin:0;background:#efeee9;color:#16161a;font:16px "IBM Plex Sans",Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:18px}header,section{border-top:2px solid;padding:14px 18px;background:#fafaf7;margin-bottom:10px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2{font:700 21px "IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin:0}h2{font-size:17px;margin-bottom:12px}
+label,small,th,td,b,button,input,select,summary{font:14px "IBM Plex Mono",Consolas,monospace}
+label,th,small{text-transform:uppercase}input,select,button{display:block;margin-top:5px;border:1px solid;padding:8px;background:transparent;color:inherit;max-width:100%}input{width:110px}button{background:#16161a;color:white;cursor:pointer}button:hover{background:#fafaf7;color:#16161a}input[type=checkbox]{display:inline;width:auto;accent-color:#16161a} :focus-visible{outline:2px solid #16161a;outline-offset:2px}
+.row{align-items:end}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:7px 4px;border-bottom:1px solid #c9c8c1}th{border-color:#16161a}th:first-child,td:first-child{text-align:left}
+output{display:block;padding:10px;border:1px solid;margin-top:12px;color:#2c5a3b;font-weight:bold}.error{color:#9c3320}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:10px}
+@media(max-width:650px){main{padding:5px}section,header{padding:10px}tr{display:grid;grid-template-columns:1fr 1fr}thead{display:none}td,td:first-child{text-align:left;font-size:13px;overflow-wrap:anywhere}td:before{content:attr(data-label);display:block;font-size:11px;color:#555}}
+</style>
+
+<style>button{margin:0}nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button[aria-pressed=true]{background:#fafaf7;color:#16161a}textarea{width:100%;height:160px;font:14px "IBM Plex Mono",Consolas,monospace;padding:8px}td{overflow-wrap:anywhere}p{line-height:1.45}</style>
+<style>input{width:230px}td{text-align:left}th{text-align:left}output{overflow-wrap:anywhere}select{width:160px}</style>
+<style>button{margin:0}nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}button:hover{border-color:#16161a}button:disabled{opacity:.55}pre{font:15px "IBM Plex Mono",Consolas,monospace}h2{margin-bottom:6px}output{margin:0 0 10px;background:#fafaf7}small{overflow-wrap:anywhere}</style>
+<style>
+main{max-width:1020px;padding:14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;align-items:start}
+header{grid-column:1/-1;background:#16161a;color:#fafaf7;padding:18px 22px;margin:0;border:0}
+header h1{font-size:23px}section{margin:0;border:1px solid #c9c8c1;border-top:2px solid #16161a;padding:16px}
+section:first-of-type{grid-column:1;grid-row:span 4}
+section:not(:first-of-type),main>output,main>details{grid-column:2}
+section:first-of-type .row,section:first-of-type nav{display:grid;grid-template-columns:100%;gap:14px}
+section:first-of-type input,section:first-of-type select,section:first-of-type button{width:100%!important}
+h2{font-size:16px;line-height:1.45}button{padding:10px 6px}th,td,small{font-size:13px}td{padding-block:10px}
+nav{grid-column:1/-1}output{font-size:15px}main>output{margin:0}
+@media(max-width:850px){main{display:block;padding:7px}main>*{margin-bottom:9px}header h1{font-size:18px}section:first-of-type .row{display:flex}}
+</style><main><header><h1>SmartCampus / Пошук аудиторії</h1><small>Кейс · Варіант 01</small></header>
+<section><div class="row"><h2>01 / Керування</h2><small id="version"></small></div>
+<label>Розмір групи<input id="limit" type="number" value="10"></label><nav><button data-a="student">Базова модель</button><button data-a="extended">Пошук за групою</button><button data-a="stop">Зупинити API</button><button data-a="restore">Відновити API</button><button data-a="read">Знайти</button></nav></section>
+<output aria-live="polite"></output>
+<section><div class="row"><h2>02 / Каталог</h2><small id="web"></small></div><p>GET :8081/api/resources</p><div id="rows"></div></section>
+<section><div class="row"><h2>03 / Мобільний підсумок</h2><small id="mobile"></small></div><p>GET :8082/mobile/summary</p><pre></pre><div id="totals"></div></section>
+<details><summary>Відповіді сервісів у JSON</summary><pre id="raw"></pre></details></main>
+<script>
+const q=s=>document.querySelector(s),buttons=document.querySelectorAll('button')
+function table(sel,heads,rows){
+ const t=document.createElement('table'),h=t.createTHead().insertRow(),b=t.createTBody()
+ for(const name of heads)h.appendChild(document.createElement('th')).textContent=name
+ for(const row of rows){const tr=b.insertRow();row.forEach((v,i)=>{const c=tr.insertCell();c.textContent=v;c.dataset.label=heads[i]})}
+ q(sel).replaceChildren(t)
+}
+async function run(action){
+ buttons.forEach(b=>b.disabled=true)
+ const out=q('output')
+ out.textContent='Виконується запит…'
+ try{
+ const resp=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json','X-Demo':'local'},body:JSON.stringify({action,minimum:q('#limit').value})})
+ if(!resp.ok)throw Error('HTTP '+resp.status)
+ const d=await resp.json(),m=d.mobile.body
+ q('#limit').disabled=d.version!=='generated_extended'
+ q('#version').textContent=q('#limit').disabled?'Увесь каталог':'Вимога R4'
+ q('#raw').textContent=JSON.stringify(d,null,2)
+ for(const name of ['web','mobile']){
+ const r=d[name],el=q('#'+name)
+ el.style.color=r.status===200?'#2c5a3b':'#9c3320'
+ el.textContent=r.status?'PID '+d.pid[name]+' · HTTP '+r.status+' · '+r.size+' Б':'Немає з’єднання'
+ }
+ out.className=d.mobile.status===200?'':'error'
+ out.textContent=d.mobile.status===200?'Каталог доступний · BFF отримав дані через HTTP':'Каталог недоступний · BFF повернув HTTP '+d.mobile.status
+ if(m?.recommendation){
+ const rec=m.recommendation
+ out.textContent='Рекомендовано '+rec.id+'   /   Запас місць — '+rec.spare
+ }else if(m?.count===0){out.textContent='Для такої групи немає аудиторії';out.style.color='#7a5a12'}
+ if(m?.count!==0)out.style.color=''
+ if(d.web.status===200)table('#rows',['ID','Назва','Місткість'],d.web.body.resources.map(r=>[r.id,r.label,r.capacity]))
+ else if(d.web.status===422){out.textContent='HTTP 422 · Мінімум має бути додатним цілим числом';q('#rows').textContent=d.web.body.error}else q('#rows').textContent='Сервіс на порту 8081 не відповідає.'
+ q('pre').textContent=JSON.stringify(m,null,2)
+ q('#totals').textContent=''
+ if(m && !m.error)table('#totals',['Ресурси','Місця в аудиторіях'],[[m.count,m.seats]])
+ }catch(e){out.textContent=e.message;out.className='error'}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+q('#limit').oninput=()=>{q('output').textContent='Натисніть «Знайти», щоб оновити результат';q('#rows').textContent=q('#totals').textContent=q('pre').textContent=q('#web').textContent=q('#mobile').textContent=q('#raw').textContent=''}
+q('#limit').onkeydown=e=>{if(e.key==='Enter'&&!buttons[0].disabled)run('read')}
+buttons.forEach(b=>b.onclick=()=>run(b.dataset.a))
+run('read')
+</script></html>

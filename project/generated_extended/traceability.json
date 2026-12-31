@@ -1,0 +1,54 @@
+{
+  "R1": {
+    "statement": "Студент знаходить ресурси кампусу",
+    "operations": [
+      "listResources"
+    ],
+    "invariants": [],
+    "routes": {
+      "web": "/api/resources"
+    },
+    "test": "test_models.py::test_http_targets"
+  },
+  "R2": {
+    "statement": "Кожен ресурс має додатну місткість та унікальний ідентифікатор",
+    "operations": [
+      "listResources"
+    ],
+    "invariants": [
+      "capacity > 0",
+      "id unique"
+    ],
+    "routes": {
+      "web": "/api/resources",
+      "mobile": "/mobile/summary"
+    },
+    "test": "test_models.py::test_invalid_capacity"
+  },
+  "R3": {
+    "statement": "Мобільний клієнт одержує один компактний підсумок",
+    "operations": [
+      "summarizeResources"
+    ],
+    "invariants": [],
+    "routes": {
+      "mobile": "/mobile/summary"
+    },
+    "test": "test_models.py::test_http_targets"
+  },
+  "R4": {
+    "statement": "Студент задає мінімальну кількість місць і бачить усі аудиторії з достатньою місткістю. Система рекомендує найменшу придатну аудиторію, за рівності обирає першу за id і показує запас місць.",
+    "operations": [
+      "filterByCapacity",
+      "recommendRoom"
+    ],
+    "invariants": [
+      "1 <= min_capacity <= 999999999"
+    ],
+    "routes": {
+      "web": "/api/resources",
+      "mobile": "/mobile/summary"
+    },
+    "test": "test_models.py::test_change_to_http"
+  }
+}

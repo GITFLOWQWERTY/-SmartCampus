@@ -1,0 +1,85 @@
+test_change_to_http (test_models.Models.test_change_to_http) ... 127.0.0.1 - - [25/Dec/2026 01:57:39] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:39] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:39] "GET /mobile/summary HTTP/1.1" 200 23
+127.0.0.1 - - [25/Dec/2026 01:57:39] "GET /api/resources?min_capacity=46 HTTP/1.1" 200 76
+127.0.0.1 - - [25/Dec/2026 01:57:39] "GET /api/resources?min_capacity=46 HTTP/1.1" 200 76
+127.0.0.1 - - [25/Dec/2026 01:57:39] "GET /mobile/summary?min_capacity=46 HTTP/1.1" 200 66
+ok
+test_filter (test_models.Models.test_filter) ... 127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=12 HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=12 HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /mobile/summary?min_capacity=12 HTTP/1.1" 200 66
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=30 HTTP/1.1" 200 76
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=30 HTTP/1.1" 200 76
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /mobile/summary?min_capacity=30 HTTP/1.1" 200 67
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=45 HTTP/1.1" 200 76
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=45 HTTP/1.1" 200 76
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /mobile/summary?min_capacity=45 HTTP/1.1" 200 66
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=46 HTTP/1.1" 200 17
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /api/resources?min_capacity=46 HTTP/1.1" 200 17
+127.0.0.1 - - [25/Dec/2026 01:57:40] "GET /mobile/summary?min_capacity=46 HTTP/1.1" 200 44
+ok
+test_http_targets (test_models.Models.test_http_targets) ... 127.0.0.1 - - [25/Dec/2026 01:57:41] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:41] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:41] "GET /mobile/summary HTTP/1.1" 200 23
+ok
+test_invalid_capacity (test_models.Models.test_invalid_capacity) ... ok
+test_invalid_minimum (test_models.Models.test_invalid_minimum) ... 127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=0 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=0 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=0 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=0 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=0 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=0 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=-1 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=-1 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=-1 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=-1 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=-1 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=-1 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=abc HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=abc HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=abc HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=abc HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=abc HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=abc HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1.5 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1.5 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=1.5 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1.5 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1.5 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=1.5 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1000000000 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1000000000 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=1000000000 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1000000000 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity=1000000000 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity=1000000000 HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity= HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity= HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity= HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity= HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /api/resources?min_capacity= HTTP/1.1" 422 33
+127.0.0.1 - - [25/Dec/2026 01:57:42] "GET /mobile/summary?min_capacity= HTTP/1.1" 422 33
+ok
+test_outage (test_models.Models.test_outage) ... 127.0.0.1 - - [25/Dec/2026 01:57:43] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:43] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:43] "GET /mobile/summary HTTP/1.1" 200 23
+127.0.0.1 - - [25/Dec/2026 01:57:46] "GET /mobile/summary HTTP/1.1" 503 33
+127.0.0.1 - - [25/Dec/2026 01:57:47] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:47] "GET /api/resources HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:47] "GET /mobile/summary HTTP/1.1" 200 23
+ok
+test_rebuild (test_models.Models.test_rebuild) ... ok
+test_recommendation (test_models.Models.test_recommendation) ... 127.0.0.1 - - [25/Dec/2026 01:57:47] "GET /api/resources?min_capacity=10 HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:47] "GET /api/resources?min_capacity=10 HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:47] "GET /mobile/summary?min_capacity=10 HTTP/1.1" 200 66
+ok
+test_tie (test_models.Models.test_tie) ... 127.0.0.1 - - [25/Dec/2026 01:57:48] "GET /api/resources?min_capacity=10 HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:48] "GET /api/resources?min_capacity=10 HTTP/1.1" 200 136
+127.0.0.1 - - [25/Dec/2026 01:57:48] "GET /mobile/summary?min_capacity=10 HTTP/1.1" 200 67
+ok
+test_trace (test_models.Models.test_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.680s
+
+OK

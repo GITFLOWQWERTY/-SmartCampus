@@ -1,0 +1,30 @@
+{
+  "model_level": "PSM",
+  "project": "SmartCampus",
+  "target": "web",
+  "language": "Python",
+  "framework": "Flask",
+  "route": "/api/resources",
+  "architecture": "catalog API",
+  "payload": [
+    "id",
+    "label",
+    "capacity"
+  ],
+  "traces": [
+    "R1",
+    "R2"
+  ],
+  "resources": [
+    {
+      "id": "room-a",
+      "label": "Campus lecture room",
+      "capacity": 45
+    },
+    {
+      "id": "room-b",
+      "label": "Campus seminar room",
+      "capacity": 12
+    }
+  ]
+}

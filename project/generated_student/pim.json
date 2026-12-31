@@ -1,0 +1,69 @@
+{
+  "model_level": "PIM",
+  "project": "SmartCampus",
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Студент знаходить ресурси кампусу"
+    },
+    {
+      "id": "R2",
+      "statement": "Кожен ресурс має додатну місткість та унікальний ідентифікатор"
+    },
+    {
+      "id": "R3",
+      "statement": "Мобільний клієнт одержує один компактний підсумок"
+    }
+  ],
+  "entity": {
+    "name": "Resource",
+    "fields": {
+      "id": "String",
+      "label": "String",
+      "capacity": "Integer"
+    }
+  },
+  "resources": [
+    {
+      "id": "room-a",
+      "label": "Campus lecture room",
+      "capacity": 45
+    },
+    {
+      "id": "room-b",
+      "label": "Campus seminar room",
+      "capacity": 12
+    }
+  ],
+  "invariants": [
+    {
+      "expression": "capacity > 0",
+      "traces": [
+        "R2"
+      ]
+    },
+    {
+      "expression": "id unique",
+      "traces": [
+        "R2"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "name": "listResources",
+      "returns": "Resource[]",
+      "traces": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "name": "summarizeResources",
+      "returns": "Summary(count, seats)",
+      "traces": [
+        "R3"
+      ]
+    }
+  ]
+}

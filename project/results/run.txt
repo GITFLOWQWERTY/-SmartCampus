@@ -1,0 +1,11 @@
+base 136 {'status': 200, 'body': {'count': 2, 'seats': 57}, 'size': 23}
+10 136 {'status': 200, 'body': {'count': 2, 'recommendation': {'id': 'room-b', 'spare': 2}, 'seats': 57}, 'size': 66}
+12 136 {'status': 200, 'body': {'count': 2, 'recommendation': {'id': 'room-b', 'spare': 0}, 'seats': 57}, 'size': 66}
+30 76 {'status': 200, 'body': {'count': 1, 'recommendation': {'id': 'room-a', 'spare': 15}, 'seats': 45}, 'size': 67}
+45 76 {'status': 200, 'body': {'count': 1, 'recommendation': {'id': 'room-a', 'spare': 0}, 'seats': 45}, 'size': 66}
+46 17 {'status': 200, 'body': {'count': 0, 'recommendation': None, 'seats': 0}, 'size': 44}
+0 33 {'status': 422, 'body': {'error': 'invalid min_capacity'}, 'size': 33}
+abc 33 {'status': 422, 'body': {'error': 'invalid min_capacity'}, 'size': 33}
+extended 76 {'status': 200, 'body': {'count': 1, 'recommendation': {'id': 'room-a', 'spare': 15}, 'seats': 45}, 'size': 67}
+failure None {'status': 503, 'body': {'error': 'upstream unavailable'}, 'size': 33}
+restored 76 {'status': 200, 'body': {'count': 1, 'recommendation': {'id': 'room-a', 'spare': 15}, 'seats': 45}, 'size': 67}
